@@ -4,10 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "lab15:start": "node lab15/server.js",
+    "lab15:test": "node lab15/test-api.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "@koa/router": "^15.7.1",
+    "koa": "^3.3.0",
+    "koa-bodyparser": "^4.4.1"
+  }
 }
