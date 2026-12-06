@@ -1,3 +1,14 @@
 node_modules/
 .env
 .DS_Store
+
+# ЛР14: сгенерированные файлы и каталоги
+student_18.txt
+project_18/
+report_18.json
+data_18.txt
+processed_18.txt
+source_18/
+backup_18/
+sync_report_18.txt
+backup_18.zip
