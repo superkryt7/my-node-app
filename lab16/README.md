@@ -118,6 +118,26 @@ curl -X POST http://localhost:3000/api/books/import \
   --data-binary $'title,author,year,genre,copies\nНовая книга,Автор,2001,роман,2'
 ```
 
+## Скриншоты
+
+Выполнение запросов в консоли PowerShell (`PS C:\my-node-app>`), реальный вывод сервера.
+
+| Файл | Что показывает |
+|---|---|
+| `screenshots/01-server-start.png` | Запуск сервера: студент, группа, 100 сгенерированных книг, адрес Swagger UI |
+| `screenshots/02-home-page.png` | `GET /` — HTML-страница: статус, `Content-Type`, размер, поля страницы |
+| `screenshots/03-books-list.png` | `GET /api/books` — массив из 100 книг |
+| `screenshots/04-books-filters.png` | Фильтр по жанру, сортировка `-year`, пагинация `limit=5` |
+| `screenshots/05-book-by-id.png` | `GET /api/books/:id` — книга с отзывами |
+| `screenshots/06-auth.png` | `POST /auth/login`, JWT-токен и `GET /auth/me` |
+| `screenshots/07-crud.png` | Создание, обновление и удаление книги администратором |
+| `screenshots/08-compression-cache.png` | Сжатие (`Content-Encoding: gzip`) и кэш (`X-Cache: MISS → HIT`) |
+| `screenshots/09-rate-limit.png` | Rate limiter: 99 ответов `200`, 6 ответов `429` |
+| `screenshots/10-errors.png` | Обработка ошибок: 500 для `/error` и `/async-error`, 400 при неверном `sort` |
+| `screenshots/11-csv.png` | Экспорт книг в CSV и импорт новой книги |
+| `screenshots/12-swagger.png` | OpenAPI 3.0.3: 12 маршрутов и Swagger UI |
+| `screenshots/13-tests.png` | Автотесты: «Пройдено: 48, провалено: 0» |
+
 ## Структура
 
 ```text
