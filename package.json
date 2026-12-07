@@ -6,10 +6,16 @@
   "scripts": {
     "start": "node index.js",
     "event-loop-demo": "node event-loop-demo.js",
+    "event-driven-server": "node event-driven-server.js",
     "lab13:callbacks": "node test-callbacks.js",
     "lab13:promises": "node test-promises.js",
     "lab13:hybrid": "node test-hybrid.js",
     "lab13:benchmark": "node performance-test.js",
+    "lab14:task1": "node task1-student-file.js",
+    "lab14:task2": "node task2-directories.js",
+    "lab14:task3": "node task3-scan-directory.js",
+    "lab14:task4": "node task4-stream-processing.js",
+    "lab14:task5": "node task5-backup-sync.js",
     "lab15:start": "node lab15/server.js",
     "lab15:test": "node lab15/test-api.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -20,6 +26,7 @@
   "type": "commonjs",
   "dependencies": {
     "@koa/router": "^15.7.1",
+    "archiver": "^7.0.1",
     "koa": "^3.3.0",
     "koa-bodyparser": "^4.4.1"
   }
