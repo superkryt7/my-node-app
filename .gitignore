@@ -1,6 +1,11 @@
 node_modules/
 .env
 .DS_Store
+logs.txt
+test-data/
+test-data-promises/
+test-data-hybrid/
+benchmark-data/
 
 # ЛР14: сгенерированные файлы и каталоги
 student_18.txt
