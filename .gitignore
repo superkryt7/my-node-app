@@ -1,6 +1,11 @@
 node_modules/
 .env
 .DS_Store
+logs.txt
+test-data/
+test-data-promises/
+test-data-hybrid/
+benchmark-data/
 
 # ЛР16: журнал операций создаётся во время работы сервера
 lab16/logs/

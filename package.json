@@ -4,6 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "event-loop-demo": "node event-loop-demo.js",
+    "lab13:callbacks": "node test-callbacks.js",
+    "lab13:promises": "node test-promises.js",
+    "lab13:hybrid": "node test-hybrid.js",
+    "lab13:benchmark": "node performance-test.js",
     "lab16:start": "node lab16/server.js",
     "lab16:test": "node lab16/test-api.js",
     "test": "echo \"Error: no test specified\" && exit 1"
