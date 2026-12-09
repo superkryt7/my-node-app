@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "bin": {
+    "my-cli": "lab17/task5/bin/my-cli.js"
+  },
   "scripts": {
     "start": "node index.js",
     "event-loop-demo": "node event-loop-demo.js",
