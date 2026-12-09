@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "bin": {
+    "my-cli": "lab17/task5/bin/my-cli.js"
+  },
   "scripts": {
     "start": "node index.js",
     "event-loop-demo": "node event-loop-demo.js",
@@ -16,6 +19,28 @@
     "lab14:task3": "node task3-scan-directory.js",
     "lab14:task4": "node task4-stream-processing.js",
     "lab14:task5": "node task5-backup-sync.js",
+    "lab15:start": "node lab15/server.js",
+    "lab15:test": "node lab15/test-api.js",
+    "lab16:start": "node lab16/server.js",
+    "lab16:test": "node lab16/test-api.js",
+    "lab17:task1": "node lab17/task1/my-cli.js",
+    "lab17:task2": "node lab17/task2/cli.js",
+    "lab17:task3": "node lab17/task3/cli.js",
+    "lab17:task4": "node lab17/task4/cli.js",
+    "lab17:task5": "node lab17/task5/bin/my-cli.js",
+    "lab17:test": "node --test lab17/tests lab17/task5/tests",
+    "lab18:task1": "node lab18/task1/os-info.js",
+    "lab18:task2": "node lab18/task2/os-resources.js",
+    "lab18:task3": "node lab18/task3/os-network.js",
+    "lab18:task4": "node lab18/task4/os-monitor.js",
+    "lab18:test": "node --test lab18/tests",
+    "lab19:task1": "node lab19/task1/events-basic.js",
+    "lab19:task2": "node lab19/task2/events-once.js",
+    "lab19:task3": "node lab19/task3/events-class.js",
+    "lab19:task4": "node lab19/task4/events-advanced.js",
+    "lab19:task5": "node lab19/task5/event-bus.js",
+    "lab19:serve": "node lab19/task5/event-bus.js --serve",
+    "lab19:test": "node --test lab19/tests",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -23,6 +48,20 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "archiver": "^7.0.1"
+    "@koa/router": "^15.7.1",
+    "archiver": "^7.0.1",
+    "bcryptjs": "^3.0.3",
+    "chalk": "^4.1.2",
+    "cli-progress": "^3.12.0",
+    "commander": "^15.1.0",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "inquirer": "^8.2.6",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "koa": "^3.3.0",
+    "koa-bodyparser": "^4.4.1",
+    "ora": "^5.4.1",
+    "swagger-ui-express": "^5.0.1"
   }
 }
