@@ -16,6 +16,11 @@
     "lab14:task3": "node task3-scan-directory.js",
     "lab14:task4": "node task4-stream-processing.js",
     "lab14:task5": "node task5-backup-sync.js",
+    "lab18:task1": "node lab18/task1/os-info.js",
+    "lab18:task2": "node lab18/task2/os-resources.js",
+    "lab18:task3": "node lab18/task3/os-network.js",
+    "lab18:task4": "node lab18/task4/os-monitor.js",
+    "lab18:test": "node --test lab18/tests",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

@@ -17,3 +17,7 @@ source_18/
 backup_18/
 sync_report_18.txt
 backup_18.zip
+
+# ЛР18: рабочие файлы демонстрации
+lab18/demo/
+monitor.log
