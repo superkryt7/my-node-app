@@ -34,6 +34,13 @@
     "lab18:task3": "node lab18/task3/os-network.js",
     "lab18:task4": "node lab18/task4/os-monitor.js",
     "lab18:test": "node --test lab18/tests",
+    "lab19:task1": "node lab19/task1/events-basic.js",
+    "lab19:task2": "node lab19/task2/events-once.js",
+    "lab19:task3": "node lab19/task3/events-class.js",
+    "lab19:task4": "node lab19/task4/events-advanced.js",
+    "lab19:task5": "node lab19/task5/event-bus.js",
+    "lab19:serve": "node lab19/task5/event-bus.js --serve",
+    "lab19:test": "node --test lab19/tests",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
