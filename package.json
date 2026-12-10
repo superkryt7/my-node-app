@@ -48,6 +48,12 @@
     "lab20:task5": "node lab20/task5/http-advanced.js",
     "lab20:serve": "node lab20/task5/http-advanced.js",
     "lab20:test": "node --test lab20/tests",
+    "lab21:task1": "node lab21/task1/stream-readable.js",
+    "lab21:task2": "node lab21/task2/stream-writable.js",
+    "lab21:task3": "node lab21/task3/stream-pipe.js",
+    "lab21:task4": "node lab21/task4/stream-transform.js",
+    "lab21:task5": "node lab21/task5/stream-pipeline.js",
+    "lab21:test": "node --test lab21/tests",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
