@@ -17,3 +17,25 @@ source_18/
 backup_18/
 sync_report_18.txt
 backup_18.zip
+
+# ЛР16: журнал операций создаётся во время работы сервера
+lab16/logs/
+
+# ЛР17: артефакты CLI-приложения
+lab17/demo/
+lab17/**/dist/
+lab17/**/output/
+my-cli.exe
+
+# ЛР18: рабочие файлы демонстрации
+lab18/demo/
+monitor.log
+
+# ЛР20: генерируемые файлы
+lab20/task5/big-file.txt
+lab20/task*/access.log
+
+# ЛР21: генерируемые файлы
+lab21/task3/data/
+lab21/task5/*.csv
+lab21/task5/*.log
