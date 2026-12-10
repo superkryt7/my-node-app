@@ -30,3 +30,12 @@ my-cli.exe
 # ЛР18: рабочие файлы демонстрации
 lab18/demo/
 monitor.log
+
+# ЛР20: генерируемые файлы
+lab20/task5/big-file.txt
+lab20/task*/access.log
+
+# ЛР21: генерируемые файлы
+lab21/task3/data/
+lab21/task5/*.csv
+lab21/task5/*.log
