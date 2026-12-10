@@ -7,6 +7,10 @@ test-data-promises/
 test-data-hybrid/
 benchmark-data/
 
+# ЛР20: генерируемые файлы
+lab20/task5/big-file.txt
+lab20/task*/access.log
+
 # ЛР14: сгенерированные файлы и каталоги
 student_18.txt
 project_18/
