@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа №20 — статика</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Лабораторная работа №20</h1>
+    <p class="group">Группа: ББМО-01-23</p>
+    <p>Эта страница отдаётся из каталога <code>lab20/public</code> через
+      middleware статических файлов на чистом модуле <code>http</code>.</p>
+
+    <section>
+      <h2>Что проверяется</h2>
+      <ul>
+        <li>MIME-тип по расширению файла;</li>
+        <li>заголовки <code>ETag</code> и <code>Last-Modified</code>;</li>
+        <li>ответ <code>304 Not Modified</code> при повторном запросе;</li>
+        <li>защита от path traversal.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Данные</h2>
+      <pre id="output">Загрузка...</pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
