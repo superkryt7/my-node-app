@@ -123,7 +123,7 @@ async function transformString(transform, text) {
 /** Демонстрация UpperCaseTransform. */
 async function runUpperCase(log = console.log) {
   log('=== Демонстрация Transform-потока ===');
-  const inputs = ['группа ббмо-01-23', 'студент иванов'];
+  const inputs = ['группа 478', 'студент иванов'];
   const results = [];
 
   for (const input of inputs) {

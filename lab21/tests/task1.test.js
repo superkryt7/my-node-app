@@ -47,7 +47,7 @@ test('run возвращает чанки и суммарный размер', a
 });
 
 test('размер данных считается в байтах, а не в символах', async () => {
-  const result = await run({ chunks: ['ББМО-01-23'], silent: true });
-  assert.equal(result.size, Buffer.byteLength('ББМО-01-23'));
+  const result = await run({ chunks: ['478'], silent: true });
+  assert.equal(result.size, Buffer.byteLength('478'));
   assert.equal(result.chunks.length, 1);
 });

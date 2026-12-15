@@ -25,7 +25,7 @@ function createInputFile(file = path.join(dataDir, 'input.txt'), size = 1024) {
   ensureDataDir(path.dirname(file));
   const lines = [
     'Лабораторная работа №21. Потоки в Node.js.',
-    'Группа: ББМО-01-23. Студент: Супринович Владислав Вадимович.',
+    'Группа: 478. Студент: Супринович Владислав Вадимович.',
     'pipe() передаёт данные, pipeline() дополнительно управляет ошибками.',
   ];
   let text = '';

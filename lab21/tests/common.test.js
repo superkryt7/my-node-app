@@ -18,7 +18,7 @@ const {
 } = require('../lib/common');
 
 test('константы соответствуют методичке', () => {
-  assert.equal(GROUP, 'ББМО-01-23');
+  assert.equal(GROUP, '478');
   assert.match(STUDENT, /Супринович/);
 });
 

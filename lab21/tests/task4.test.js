@@ -18,8 +18,8 @@ const {
 const { GROUP, OTHER_GROUP } = require('../lib/common');
 
 test('UpperCaseTransform добавляет префикс и верхний регистр', async () => {
-  const output = await transformString(new UpperCaseTransform(), 'группа ббмо-01-23');
-  assert.equal(output, `[${GROUP}] ГРУППА ББМО-01-23`);
+  const output = await transformString(new UpperCaseTransform(), 'группа 478');
+  assert.equal(output, `[${GROUP}] ГРУППА 478`);
 });
 
 test('UpperCaseTransform поддерживает пустой префикс', async () => {
@@ -82,7 +82,7 @@ test('formatObject формирует читаемое представлени�
 test('runUpperCase обрабатывает два примера', async () => {
   const result = await runUpperCase(() => {});
   assert.equal(result.length, 2);
-  assert.match(result[0].output, /ГРУППА ББМО-01-23/);
+  assert.match(result[0].output, /ГРУППА 478/);
 });
 
 test('runObjectMode фильтрует объекты по группе', async () => {
