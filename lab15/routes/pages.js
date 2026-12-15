@@ -90,7 +90,7 @@ router.get('/', (ctx) => {
       <dd>${config.student.fullName}</dd>
       <dt>Группа</dt>
       <dd>${config.student.group}</dd>
-      <dt>Учебная группа API</dt>
+      <dt>Базовая группа</dt>
       <dd>${config.baseGroup}</dd>
       <dt>Дата и время</dt>
       <dd>${now}</dd>

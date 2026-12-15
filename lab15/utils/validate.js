@@ -81,12 +81,12 @@ function validateStudentPayload(body, { partial = false } = {}) {
   if (!partial || body.group !== undefined) {
     if (!isNonEmptyString(body.group)) {
       errors.push('Поле "group" обязательно и должно быть непустой строкой');
-    } else if (!/^[А-ЯЁA-Z]{2,10}-\d{2}-\d{2}$/i.test(body.group.trim())) {
+    } else if (!/^\d{3,6}$/.test(body.group.trim())) {
       errors.push(
-        'Поле "group" должно иметь формат "ББМО-01-23" (буквы-цифры-цифры)'
+        'Поле "group" должно состоять из цифр (например, "478")'
       );
     } else {
-      data.group = body.group.trim().toUpperCase();
+      data.group = body.group.trim();
     }
   }
 

@@ -4,9 +4,9 @@
  */
 
 const initialUsers = [
-  { id: 1, name: 'Иванов Иван', group: 'ББМО-01-23' },
-  { id: 2, name: 'Петрова Анна', group: 'ББМО-02-23' },
-  { id: 3, name: 'Сидоров Сидор', group: 'ББМО-01-23' },
+  { id: 1, name: 'Иванов Иван', group: '478' },
+  { id: 2, name: 'Петрова Анна', group: '479' },
+  { id: 3, name: 'Сидоров Сидор', group: '478' },
 ];
 
 let users = initialUsers.map((user) => ({ ...user }));

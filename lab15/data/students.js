@@ -67,32 +67,28 @@ const lastNames = [
 const SORT_FIELDS = new Set(['id', 'name', 'group', 'course']);
 
 /**
- * Строит имя группы на основе базовой группы.
- * Например, для "ББМО-01-23" и index=2 получится "ББМО-03-23".
+ * Строит номер группы на основе базовой группы.
+ * Например, для "478" и index=2 получится "480".
  * @param {number} index
  * @returns {string}
  */
 function buildGroupName(index) {
-  const match = config.baseGroup.match(/^(.*?)(\d{2})-(\d{2})$/);
+  const base = Number(config.baseGroup);
 
-  if (!match) {
+  if (!Number.isInteger(base)) {
     return config.baseGroup;
   }
 
-  const [, prefix, number, year] = match;
-  const nextNumber = String(Number(number) + index).padStart(2, '0');
-
-  return `${prefix}${nextNumber}-${year}`;
+  return String(base + index);
 }
 
 /**
- * Извлекает номер группы из строки вида "ББМО-03-23".
+ * Извлекает номер группы из строки вида "480".
  * @param {string} group
  * @returns {number|null}
  */
 function extractGroupNumber(group) {
-  const match = group.match(/-(\d{2})-\d{2}$/);
-  return match ? Number(match[1]) : null;
+  return /^\d+$/.test(String(group)) ? Number(group) : null;
 }
 
 /**

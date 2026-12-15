@@ -2,7 +2,6 @@
 
 **Студент:** Супринович Владислав Вадимович
 **Группа:** 478
-**Учебная группа:** ББМО-01-23
 **Вариант:** 18
 
 REST API на Koa.js: HTML-страница, CRUD пользователей и студентов,
@@ -46,7 +45,7 @@ npm run lab15:test       # 25 автотестов
 
 ### Студенты
 
-- `GET /students?group=ББМО-03-23&search=Иван&sort=-name&limit=5&offset=0`
+- `GET /students?group=480&search=Иван&sort=-name&limit=5&offset=0`
   — объект `{ total, limit, offset, count, filters, students }`.
 - `GET /students/:id` — один студент.
 - `GET /students/groups` — статистика по группам: количество и средний курс.
@@ -60,12 +59,12 @@ npm run lab15:test       # 25 автотестов
 
 ```bash
 # Список студентов с фильтрами
-curl "http://localhost:3000/students?group=ББМО-01-23&sort=-name&limit=5"
+curl "http://localhost:3000/students?group=478&sort=-name&limit=5"
 
 # Создание студента
 curl -X POST http://localhost:3000/students \
   -H "Content-Type: application/json" \
-  -d '{"name":"Супринович Владислав","group":"ББМО-01-23","course":4}'
+  -d '{"name":"Супринович Владислав","group":"478","course":4}'
 
 # Защищённый маршрут
 curl http://localhost:3000/protected -H "Authorization: Bearer demo-token"

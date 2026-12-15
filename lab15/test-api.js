@@ -91,7 +91,7 @@ async function main() {
     await runTest('POST /api/users создаёт пользователя', async () => {
       const response = await request(
         '/api/users',
-        json('POST', { name: 'Тестов Тест', group: 'ББМО-03-23' })
+        json('POST', { name: 'Тестов Тест', group: '480' })
       );
 
       assert.strictEqual(response.status, 201);
@@ -122,11 +122,11 @@ async function main() {
     await runTest('PUT /api/users/:id обновляет пользователя', async () => {
       const response = await request(
         `/api/users/${userId}`,
-        json('PUT', { group: 'ББМО-04-23' })
+        json('PUT', { group: '481' })
       );
 
       assert.strictEqual(response.status, 200);
-      assert.strictEqual(response.body.group, 'ББМО-04-23');
+      assert.strictEqual(response.body.group, '481');
     });
 
     await runTest('GET /api/users/99999 → 404', async () => {
@@ -220,7 +220,7 @@ async function main() {
     });
 
     await runTest('GET /students?group=... фильтрует по группе', async () => {
-      const group = 'ББМО-01-23';
+      const group = '478';
       const response = await request(
         `/students?group=${encodeURIComponent(group)}&limit=50`
       );
@@ -253,7 +253,7 @@ async function main() {
         '/students',
         json('POST', {
           name: 'Тестова Анна',
-          group: 'ББМО-02-23',
+          group: '479',
           course: 2,
         })
       );
@@ -269,7 +269,7 @@ async function main() {
         '/students',
         json('POST', {
           name: 'Ошибкин Олег',
-          group: 'ББМО-02-23',
+          group: '479',
           course: 9,
         })
       );
@@ -314,7 +314,7 @@ async function main() {
       assert.strictEqual(total, 50);
 
       for (const group of response.body.groups) {
-        assert.ok(group.groupNumber >= 1 && group.groupNumber <= 5);
+        assert.ok(group.groupNumber >= 478 && group.groupNumber <= 482);
         assert.strictEqual(typeof group.averageCourse, 'number');
       }
     });
