@@ -116,7 +116,7 @@ async function main() {
       assert.strictEqual(response.status, 200);
       assert.match(response.headers.get('content-type'), /text\/html/);
       assert.ok(response.text.includes('Лабораторная работа №16'));
-      assert.ok(response.text.includes('ББМО-01-23'));
+      assert.ok(response.text.includes('478'));
       assert.ok(response.text.includes('Список доступных маршрутов'));
       assert.ok(response.text.includes('Express.js'));
     });
@@ -436,7 +436,7 @@ async function main() {
       assert.ok(response.body.byAuthor);
       assert.ok(response.body.byGenre);
       assert.ok(response.body.oldestYear <= response.body.newestYear);
-      assert.strictEqual(response.body.group, 'ББМО-01-23');
+      assert.strictEqual(response.body.group, '478');
     });
 
     await runTest('GET /api/books/available возвращает доступные книги', async () => {

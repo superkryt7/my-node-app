@@ -103,8 +103,6 @@ router.get('/', (req, res) => {
       <dd>${config.student.fullName}</dd>
       <dt>Группа студента</dt>
       <dd>${config.student.group}</dd>
-      <dt>Учебная группа</dt>
-      <dd>${config.baseGroup}</dd>
       <dt>Дата и время</dt>
       <dd>${now}</dd>
     </dl>

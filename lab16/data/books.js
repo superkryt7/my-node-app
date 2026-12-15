@@ -65,12 +65,19 @@ function createRandom(seed) {
 }
 
 /**
- * Извлекает номер и год из строки группы вида "ББМО-01-23".
+ * Извлекает номер и год из строки группы.
+ * Для числовой группы (например, "478") год принимается равным 23.
  * @param {string} group
  * @returns {{number: number, year: number}}
  */
 function parseGroup(group) {
-  const match = String(group).match(/(\d{2})-(\d{2})$/);
+  const text = String(group).trim();
+
+  if (/^\d+$/.test(text)) {
+    return { number: Number(text), year: 23 };
+  }
+
+  const match = text.match(/(\d{2})-(\d{2})$/);
 
   if (!match) {
     return { number: 1, year: 23 };
