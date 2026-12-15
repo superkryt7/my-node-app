@@ -18,16 +18,16 @@ function sink() {
 test('регистрация плагина логирует newListener и plugin:registered', () => {
   const { log } = task.demoNewListener();
   assert.deepEqual(log, [
-    '[ББМО-01-23] [newListener] Добавлен слушатель "log"',
-    '[ББМО-01-23] [PLUGIN] Зарегистрирован: LoggerPlugin',
+    '[478] [newListener] Добавлен слушатель "log"',
+    '[478] [PLUGIN] Зарегистрирован: LoggerPlugin',
   ]);
 });
 
 test('отписка плагина логирует removeListener и plugin:removed', () => {
   const { log } = task.demoRemoveListener();
   assert.deepEqual(log.slice(-2), [
-    '[ББМО-01-23] [removeListener] Удалён слушатель "log"',
-    '[ББМО-01-23] [PLUGIN] Удалён: LoggerPlugin',
+    '[478] [removeListener] Удалён слушатель "log"',
+    '[478] [PLUGIN] Удалён: LoggerPlugin',
   ]);
 });
 
@@ -66,7 +66,7 @@ test('утечка слушателей растёт и очищается remov
 
 test('emit не ждёт асинхронный слушатель', async () => {
   const { log } = await task.demoAsync();
-  assert.equal(log[0], '[ББМО-01-23] emit вызван (не ждёт async-слушатель)');
+  assert.equal(log[0], '[478] emit вызван (не ждёт async-слушатель)');
   assert.match(log[1], /emit вернул управление через \d+ms/);
   assert.match(log[2], /setImmediate-слушатель выполнен/);
   assert.match(log[3], /async-слушатель завершён через \d+ms/);

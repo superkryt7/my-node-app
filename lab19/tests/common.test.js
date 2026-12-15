@@ -5,8 +5,8 @@ const assert = require('node:assert/strict');
 
 const common = require('../lib/common');
 
-test('GROUP содержит учебную группу из методички', () => {
-  assert.equal(common.GROUP, 'ББМО-01-23');
+test('GROUP содержит номер группы 478', () => {
+  assert.equal(common.GROUP, '478');
   assert.equal(common.GROUP_NUMBER, '478');
 });
 

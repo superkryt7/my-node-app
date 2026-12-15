@@ -40,7 +40,7 @@ test('одинаковый приоритет сохраняет порядок 
 test('wildcard получает имя события и аргументы', () => {
   const { log } = task.demoWildcard();
   assert.equal(log[0], '[onAny] Событие "greet" с аргументами: ["Иван"]');
-  assert.equal(log[1], '[onAny] Событие "info" с аргументами: ["ББМО-01-23"]');
+  assert.equal(log[1], '[onAny] Событие "info" с аргументами: ["478"]');
   assert.equal(log[2], 'Слушателей onAny: 1');
 });
 
@@ -104,7 +104,7 @@ test('ошибка слушателя не прерывает остальные
 
 test('getMetrics считает события, ошибки и слушателей', () => {
   const { metrics } = task.demoMetrics();
-  assert.equal(metrics.group, 'ББМО-01-23');
+  assert.equal(metrics.group, '478');
   assert.deepEqual(metrics.events, { greet: 2, info: 1, tick: 3, test: 2 });
   assert.deepEqual(metrics.errors, { test: 1 });
   assert.equal(metrics.total, 8);
@@ -115,7 +115,7 @@ test('getMetrics считает события, ошибки и слушател
 test('errorLog содержит группу и имя слушателя', () => {
   const { bus } = task.demoMetrics();
   assert.equal(bus.errorLog.length, 1);
-  assert.equal(bus.errorLog[0].group, 'ББМО-01-23');
+  assert.equal(bus.errorLog[0].group, '478');
   assert.equal(bus.errorLog[0].event, 'test');
   assert.equal(bus.errorLog[0].listener, 'test');
 });
@@ -156,7 +156,7 @@ test('HTTP: /health отвечает 200', async () => {
     assert.equal(response.status, 200);
     const body = await response.json();
     assert.equal(body.status, 'ok');
-    assert.equal(body.group, 'ББМО-01-23');
+    assert.equal(body.group, '478');
   } finally {
     await app.close();
   }
@@ -170,7 +170,7 @@ test('HTTP: /metrics отдаёт метрики и считает запрос�
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /application\/json/);
     const metrics = await response.json();
-    assert.equal(metrics.group, 'ББМО-01-23');
+    assert.equal(metrics.group, '478');
     assert.ok(metrics.events.request >= 2);
     assert.ok(metrics.total >= 2);
     assert.ok(metrics.listeners.request >= 1);
@@ -195,7 +195,7 @@ test('HTTP: главная страница содержит группу', asyn
   try {
     const response = await fetch(`http://127.0.0.1:${app.port}/`);
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /ББМО-01-23/);
+    assert.match(await response.text(), /478/);
   } finally {
     await app.close();
   }

@@ -26,7 +26,7 @@ test('события выводятся в порядке эмиссии', () =>
   const demo = task.buildDemo();
   assert.deepEqual(demo.events, [
     '[greet] Привет, Иван!',
-    '[info] Группа: ББМО-01-23',
+    '[info] Группа: 478',
     '[bye] До свидания!',
   ]);
 });
@@ -39,7 +39,7 @@ test('emit возвращает false без слушателей и true со �
 
 test('render(all) содержит оба раздела', () => {
   const lines = task.render(task.buildDemo(), 'all');
-  assert.ok(lines[0].includes('группа ББМО-01-23'));
+  assert.ok(lines[0].includes('группа 478'));
   assert.ok(lines.includes('--- Вывод всех событий ---'));
   assert.ok(lines.includes('--- Возвращаемое значение emit() ---'));
 });
