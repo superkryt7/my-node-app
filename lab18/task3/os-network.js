@@ -14,7 +14,7 @@
  */
 
 const os = require('os');
-const { GROUP, STUDY_GROUP, maskMac } = require('../lib/format');
+const { GROUP, maskMac } = require('../lib/format');
 const { getNetworkInfo, getUserInfo } = require('../lib/collect');
 
 const USAGE = `Использование: node lab18/task3/os-network.js [опции]
@@ -76,7 +76,7 @@ function renderUser(user, demoUid = null) {
     `GID: ${user.gid === null ? 'недоступно (Windows)' : user.gid}`,
     `Домашняя директория: ${user.homedir}`,
     `Оболочка: ${user.shell}`,
-    `Группа: ${GROUP} (учебная ${STUDY_GROUP})`,
+    `Группа: ${GROUP}`,
   ];
 
   if (demo) lines.push(`Демонстрация: UID=${uid} (проверка root)`);

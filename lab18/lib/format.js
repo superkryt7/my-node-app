@@ -8,7 +8,6 @@
  */
 
 const GROUP = '478';
-const STUDY_GROUP = 'ББМО-01-23';
 const LAB = '№18';
 
 const PLATFORM_MESSAGES = {
@@ -142,7 +141,6 @@ function formatLogLine(message, date = new Date(), group = GROUP) {
 
 module.exports = {
   GROUP,
-  STUDY_GROUP,
   LAB,
   PLATFORM_MESSAGES,
   platformMessage,

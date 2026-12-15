@@ -14,7 +14,7 @@
  */
 
 const os = require('os');
-const { GROUP, STUDY_GROUP, formatNumber, memoryStatus } = require('../lib/format');
+const { GROUP, formatNumber, memoryStatus } = require('../lib/format');
 const { getCpuInfo, getMemoryInfo, getLoadAverage } = require('../lib/collect');
 
 const USAGE = `Использование: node lab18/task2/os-resources.js [опции]
@@ -75,7 +75,7 @@ function renderMemory(memory, demoFreePercent = null) {
     `Общий объём: ${memory.totalGiB} ГБ`,
     `Свободно: ${freeGiB} ГБ (${formatNumber(freePercent)}%)`,
     `Использовано: ${usedGiB} ГБ (${formatNumber(usedPercent)}%)`,
-    `Группа: ${GROUP} (учебная ${STUDY_GROUP})`,
+    `Группа: ${GROUP}`,
   ];
 
   if (demo) lines.push(`Демонстрация: свободно ${formatNumber(freePercent)}% (порог — 20%)`);

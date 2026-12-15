@@ -75,7 +75,6 @@ function renderSnapshot(snapshot) {
   return [
     `=== Снимок системы (группа ${snapshot.group}) ===`,
     `Метка времени: ${snapshot.timestamp}`,
-    `Учебная группа: ${snapshot.studyGroup}`,
     `Платформа: ${snapshot.system.platform} (${snapshot.system.type}), ${snapshot.system.arch}`,
     `Хост: ${snapshot.system.hostname}`,
     `Время работы: ${snapshot.system.uptimeText}`,

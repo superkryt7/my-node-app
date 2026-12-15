@@ -9,7 +9,6 @@
 const os = require('os');
 const {
   GROUP,
-  STUDY_GROUP,
   platformMessage,
   formatUptime,
   formatGiB,
@@ -150,7 +149,6 @@ function buildSnapshot(options = {}) {
   return {
     timestamp: formatTimestamp(date),
     group: GROUP,
-    studyGroup: STUDY_GROUP,
     system,
     cpu,
     memory,

@@ -157,7 +157,6 @@ test('collect: слепок системы содержит время, груп
 
   assert.equal(snapshot.timestamp, '2026-12-09 20:00:00');
   assert.equal(snapshot.group, '478');
-  assert.equal(snapshot.studyGroup, 'ББМО-01-23');
   assert.equal(snapshot.system.platformMessage, 'Вы работаете в Windows');
   assert.equal(snapshot.cpu.cores, 2);
   assert.equal(snapshot.memory.totalGiB, '16.00');
