@@ -2,7 +2,6 @@
 
 **Студент:** Супринович Владислав Вадимович
 **Группа:** 478
-**Учебная группа:** ББМО-01-23
 **Вариант:** 18
 
 ## Цель работы
@@ -51,9 +50,9 @@ node lab20/task1/http-server.js --port 3000 --log lab20/task1/access.log
 
 | Маршрут | Ответ |
 |---|---|
-| `GET /` | HTML с номером группы `ББМО-01-23`, методом и URL |
+| `GET /` | HTML с номером группы `478`, методом и URL |
 | `GET /about` | HTML с информацией о студенте |
-| `GET /health` | JSON `{ "status": "ok", "group": "ББМО-01-23" }` |
+| `GET /health` | JSON `{ "status": "ok", "group": "478" }` |
 | остальные | `404` с HTML-страницей |
 | не GET/HEAD | `405` с заголовком `Allow` |
 
@@ -99,12 +98,12 @@ curl -I http://localhost:3000/headers/set
 node lab20/task3/body-server.js
 curl -X POST http://localhost:3000/echo -H "Content-Type: application/json" --data-binary @body.json
 curl -X POST http://localhost:3000/echo -H "Content-Type: text/plain" -d "Hello, world!"
-curl -X POST http://localhost:3000/form -d "name=Иван&group=ББМО-01-23"
+curl -X POST http://localhost:3000/form -d "name=Иван&group=478"
 ```
 
 Поддерживаются `application/json`, `application/x-www-form-urlencoded`,
 `text/plain` и `application/octet-stream`. Для JSON добавляется поле
-`"group": "ББМО-01-23"`. Размер тела ограничен 1 МБ: при превышении сервер
+`"group": "478"`. Размер тела ограничен 1 МБ: при превышении сервер
 отвечает `413 Payload Too Large`. В журнал пишется размер тела
 (`body=13 B`, `body>=1.00 MB`).
 
@@ -117,7 +116,7 @@ curl -X POST http://localhost:3000/form -d "name=Иван&group=ББМО-01-23"
 ```bash
 node lab20/task4/rest-server.js
 curl http://localhost:3000/api/students
-curl "http://localhost:3000/api/students?group=ББМО-01-23"
+curl "http://localhost:3000/api/students?group=478"
 curl http://localhost:3000/api/students/1
 ```
 
@@ -133,7 +132,7 @@ curl http://localhost:3000/api/students/1
 
 Если путь существует, но метод не поддерживается, сервер отвечает `405`
 и перечисляет допустимые методы в заголовке `Allow`. Журнал содержит
-префикс группы: `[ББМО-01-23] GET /api/students 200`.
+префикс группы: `[478] GET /api/students 200`.
 
 ## Задание 5. HTTP/HTTPS-сервер с middleware, статикой и метриками
 
@@ -172,7 +171,7 @@ node lab20/task5/http-advanced.js --no-https
 | `GET /health` | проверка живости |
 | `GET /api/boom` | демонстрационная ошибка для middleware |
 
-Все ответы содержат заголовки `X-Group: ББМО-01-23` и `X-Protocol`.
+Все ответы содержат заголовки `X-Group: 478` и `X-Protocol`.
 Проверка кэширования:
 
 ```bash

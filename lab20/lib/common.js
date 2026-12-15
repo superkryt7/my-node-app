@@ -8,8 +8,8 @@
 const fs = require('fs');
 const path = require('path');
 
-/** Учебная группа из методички. */
-const GROUP = 'ББМО-01-23';
+/** Номер группы, используемый в ответах серверов. */
+const GROUP = '478';
 
 /** Номер группы студента. */
 const GROUP_NUMBER = '478';

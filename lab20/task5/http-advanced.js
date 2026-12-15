@@ -307,7 +307,7 @@ function createApp(options = {}) {
     items: [
       { id: 1, name: 'Иван', group: GROUP },
       { id: 2, name: 'Мария', group: GROUP },
-      { id: 3, name: 'Пётр', group: 'ББМО-02-23' },
+      { id: 3, name: 'Пётр', group: '479' },
     ],
     version: 1,
     updatedAt: timestamp(),

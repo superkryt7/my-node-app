@@ -33,7 +33,7 @@ const USAGE = `Использование: node lab20/task4/rest-server.js [--po
 const DEFAULT_STUDENTS = [
   { id: 1, name: 'Иван', group: GROUP, course: 4 },
   { id: 2, name: 'Мария', group: GROUP, course: 3 },
-  { id: 3, name: 'Пётр', group: 'ББМО-02-23', course: 2 },
+  { id: 3, name: 'Пётр', group: '479', course: 2 },
 ];
 
 function parseArgs(argv) {
@@ -265,7 +265,7 @@ function createServer(options = {}) {
           ['DELETE /api/students/:id', 'удаление'],
           ['GET /search?q=...&limit=...', 'поиск по имени'],
           ['GET /users/:userId/posts/:postId', 'параметры пути'],
-        ], { heading: '=== REST API (группа ББМО-01-23) ===' }),
+        ], { heading: '=== REST API (группа 478) ===' }),
       );
       return;
     }

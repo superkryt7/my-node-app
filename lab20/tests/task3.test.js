@@ -48,7 +48,7 @@ test('POST /echo с form-urlencoded парсит данные', async () => {
   const response = await fetch(`${base}/echo`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: 'name=Иван&group=ББМО-01-23',
+    body: 'name=Иван&group=478',
   });
   const data = await response.json();
 
@@ -73,7 +73,7 @@ test('POST /form разбирает form-data в объект', async () => {
   const response = await fetch(`${base}/form`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: 'name=Иван&group=ББМО-01-23',
+    body: 'name=Иван&group=478',
   });
   const data = await response.json();
 
