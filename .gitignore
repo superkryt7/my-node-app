@@ -39,3 +39,6 @@ lab20/task*/access.log
 lab21/task3/data/
 lab21/task5/*.csv
 lab21/task5/*.log
+
+# ЛР22: журнал SQL-запросов сервера
+lab22/task5/logs/
