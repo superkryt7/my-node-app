@@ -45,3 +45,8 @@ lab22/task5/logs/
 
 # Lab23: MongoDB query logs
 lab23/task5/logs/
+
+# ЛР24: журналы, загрузки и покрытие тестов
+lab24/logs/
+lab24/uploads/
+lab24/coverage/
