@@ -423,6 +423,13 @@ docker compose -f lab24/docker/docker-compose.yml down -v
 выполняется в GitHub Actions (job `deploy-staging`); локально проверена
 валидность compose-файла и его структура.
 
+В GitHub Actions job `deploy-staging` выполнен успешно: `docker compose up -d
+--no-build` поднял `mongo` (`healthy`), `mongo-init` (завершился с кодом 0) и
+`app`; контейнер `lab24-app` ответил на `/health` (`200 OK`, `X-Group: 478`,
+`group: "478"`, `database: "lab24_478"`), `/ready`, `/metrics`, seed создал
+100 пользователей, `/api/users/stats` вернул `total: 100`, `/api-docs.json` —
+OpenAPI `3.0.3`, затем стек остановлен (`down -v`).
+
 ### CI/CD
 
 `.github/workflows/lab24-ci.yml` (workflow `Lab24 CI/CD`) запускается при
@@ -436,6 +443,13 @@ push в `feature/users-api` и `main`, при pull request в `main` и вруч
 | `test` | MongoDB 7.0 в реплика-сете `rs0` (docker), `npm run lab24:swagger`, `npm run lab24:test:coverage`, выгрузка покрытия артефактом |
 | `docker` | сборка образа `lab24/docker/Dockerfile`, публикация в GHCR (`ghcr.io/<owner>/my-node-app-lab24:<sha>` и `:latest`), только не для PR |
 | `deploy-staging` | `docker compose config`, `docker pull`, `docker compose up -d --no-build`, `ps`, smoke-тесты `/health`, `/ready`, `/metrics`, seed в контейнере, `/api/users/stats`, `/api-docs.json`, логи при ошибке, `down -v` |
+
+Ветка `feature/users-api` успешно прошла workflow `Lab24 CI/CD` для push-запуска
+[#50169433673](https://github.com/superkryt7/my-node-app/actions/runs/50169433673)
+(коммит `65c530b`) и pull_request-запуска
+[#50169444679](https://github.com/superkryt7/my-node-app/actions/runs/50169444679):
+все 4 job'а (`lint`, `test`, `docker`, `deploy-staging`) завершились со
+статусом `success` (см. скриншоты 59–61).
 
 ### Тестирование
 
@@ -691,6 +705,18 @@ MongoDB `7.0.14` (`rs0`), БД `lab24_478` и `lab24_478_task1`.
 
 ![Линтер ESLint](screenshots/58-lint.png)
 
+#### 59. Задание 5: CI/CD — успешные запуски workflow Lab24 CI/CD
+
+![Задание 5: CI/CD — успешные запуски](screenshots/59-task5-ci-runs.png)
+
+#### 60. Задание 5: CI/CD — job'ы и шаги (Lint, Tests, Docker, Deploy staging)
+
+![Задание 5: CI/CD — job'ы](screenshots/60-task5-ci-jobs.png)
+
+#### 61. Задание 5: CI/CD — deploy-staging: `docker compose up`, smoke-тесты и seed
+
+![Задание 5: CI/CD — docker compose up](screenshots/61-task5-ci-docker-compose-up.png)
+
 ## Итоговые проверки
 
 - `npm run lab24:task1` — сервер задания 1 на порту 3000, БД `lab24_478_task1`;
@@ -705,7 +731,7 @@ MongoDB `7.0.14` (`rs0`), БД `lab24_478` и `lab24_478_task1`.
 - `docker compose -f lab24/docker/docker-compose.yml config` — конфигурация
   валидна;
 - workflow `Lab24 CI/CD` — lint, тесты, сборка образа и `docker compose up`
-  в GitHub Actions.
+  в GitHub Actions: все 4 job'а успешно (`#50169433673`, `65c530b`).
 
 ## Примечания
 
