@@ -1,0 +1,12 @@
+# Контекст сборки — корень репозитория, поэтому в образ попадают только
+# файлы, необходимые для работы ЛР24 (package.json, lab24/src, scripts, migrations, task1, docs).
+*
+!package.json
+!package-lock.json
+!lab24
+lab24/*
+!lab24/src
+!lab24/scripts
+!lab24/migrations
+!lab24/task1
+!lab24/docs

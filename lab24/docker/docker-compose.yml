@@ -1,0 +1,117 @@
+# ЛР24, группа 478: REST API пользователей (Koa.js + MongoDB)
+# Запуск из корня репозитория:
+#   docker compose -f lab24/docker/docker-compose.yml up -d --build
+# Остановка:
+#   docker compose -f lab24/docker/docker-compose.yml down -v
+name: lab24-478
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: lab24-mongo
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - lab24_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping').ok\" | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  mongo-init:
+    image: mongo:7.0
+    container_name: lab24-mongo-init
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint: ["mongosh", "--host", "mongo:27017", "--quiet", "--eval"]
+    command:
+      - |
+        try {
+          rs.status();
+        } catch (e) {
+          rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongo:27017" }] });
+        }
+        let primary = false;
+        for (let i = 0; i < 60; i++) {
+          try {
+            if (db.hello().isWritablePrimary) { primary = true; break; }
+          } catch (e) {}
+          sleep(500);
+        }
+        if (!primary) {
+          print("Не удалось дождаться primary реплики rs0");
+          quit(1);
+        }
+        const admin = db.getSiblingDB("admin");
+        if (!admin.getUser("student")) {
+          admin.createUser({
+            user: "student",
+            pwd: "student478pass",
+            roles: [{ role: "root", db: "admin" }]
+          });
+        }
+        print("MongoDB replica set rs0 готов, пользователь student создан");
+
+  app:
+    image: ${LAB24_IMAGE:-my-node-app-lab24:local}
+    build:
+      context: ../..
+      dockerfile: lab24/docker/Dockerfile
+    container_name: lab24-app
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mongo-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      WS_PORT: 3001
+      STUDENT_GROUP: "478"
+      MONGO_HOST: mongo
+      MONGO_PORT: 27017
+      MONGO_USER: student
+      MONGO_PASSWORD: student478pass
+      MONGO_REPLICA_SET: rs0
+      LAB24_MONGO_DB: lab24_478
+      LAB24_MONGO_AUTH_SOURCE: admin
+      LAB24_TASK1_DB: lab24_478_task1
+      LAB24_UPLOADS_DIR: /app/lab24/uploads
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-lab24_478_docker_access_secret}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-lab24_478_docker_refresh_secret}
+      JWT_ACCESS_TTL_SECONDS: 900
+      JWT_REFRESH_TTL_SECONDS: 604800
+      BCRYPT_ROUNDS: 10
+      RATE_LIMIT_WINDOW_MS: 60000
+      RATE_LIMIT_MAX: 100
+      CORS_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:5173
+      SMTP_FROM: no-reply@student.example
+      LOG_LEVEL: info
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    volumes:
+      - lab24_uploads:/app/lab24/uploads
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  lab24_mongo_data:
+  lab24_uploads:
